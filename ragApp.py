@@ -71,10 +71,13 @@ def query_rag(query_text):
   print("************")
   prompt_template=ChatPromptTemplate.from_template(PROMPT_TEMPLATE)
   prompt=prompt_template.format(context=context_text,question=query_text)
+  api_key = os.environ.get("OPENROUTER_API_KEY")
+  if not api_key:
+    return "OPENROUTER_API_KEY environment variable is not set."
   model=ChatOpenAI(
       model="openai/gpt-4o-mini",
       openai_api_base="https://openrouter.ai/api/v1",
-      openai_api_key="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",
+      openai_api_key=api_key,
       temperature=0.1
   )
   response=model.invoke(prompt)
